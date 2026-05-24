@@ -1,0 +1,10 @@
+{"id": "syllabus", "text": "CMPT 276 syllabus: introduction to software engineering, agile process, design patterns, version control with git, unit testing, and a group project across the semester."}
+{"id": "assignment1", "text": "Assignment 1: implement a small Java application demonstrating inheritance and polymorphism. Submit via the course git repository before the deadline."}
+{"id": "assignment2", "text": "Assignment 2: design and document three GoF design patterns applied to a sample codebase. Include UML diagrams and a short reflection."}
+{"id": "midterm", "text": "Midterm exam covers chapters one through six of the textbook, including software process models, requirements engineering, and basic UML class diagrams."}
+{"id": "final", "text": "Final exam is cumulative and includes design patterns, testing strategies, version control workflows, and team project retrospective questions."}
+{"id": "group_project", "text": "Group project: teams of four build a working application over the term. Deliverables include a proposal, sprint demos, source repository, and a final presentation."}
+{"id": "testing_lecture", "text": "Lecture on unit testing: writing isolated tests with JUnit, mocking dependencies, measuring code coverage, and integrating tests into the continuous integration pipeline."}
+{"id": "git_lecture", "text": "Lecture on git: branching strategies, pull requests, code review etiquette, resolving merge conflicts, and using tags for releases."}
+{"id": "office_hours", "text": "Office hours are held twice a week in the lab. Bring questions about assignments, the group project, or upcoming exam material."}
+{"id": "academic_integrity", "text": "Academic integrity policy: collaboration is encouraged but submitted work must be your own. Cite any external sources and avoid copying code from classmates."}
