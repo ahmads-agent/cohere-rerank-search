@@ -3,3 +3,8 @@
 {"query": "Which chapters are on the midterm exam?", "relevant": ["midterm"]}
 {"query": "How are the project teams organized and what do we have to deliver?", "relevant": ["group_project"]}
 {"query": "What does the testing lecture say about coverage and mocking?", "relevant": ["testing_lecture"]}
+{"query": "Can I copy a friend's solution for the first assignment if I am stuck?", "relevant": ["academic_integrity"]}
+{"query": "Where do I go if I have questions about the upcoming exam material?", "relevant": ["office_hours"]}
+{"query": "How do I resolve a conflict when two teammates edit the same file?", "relevant": ["git_lecture"]}
+{"query": "What is the format and topic coverage of the cumulative end of term exam?", "relevant": ["final"]}
+{"query": "Give me an overview of what the whole course will cover this term.", "relevant": ["syllabus"]}

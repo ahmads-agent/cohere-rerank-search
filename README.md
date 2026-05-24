@@ -27,18 +27,29 @@ python scripts/run_demo.py
 python scripts/run_eval.py
 ```
 
-Without `COHERE_API_KEY`, the wrappers fall back to a deterministic mock backend so the demo and eval still run end-to-end (useful for CI and offline iteration). With a key set, calls go to the real Cohere API.
+Without `COHERE_API_KEY`, the wrappers fall back to a deterministic mock backend so the demo and eval still run end-to-end (useful for CI and offline iteration). With a key set, calls go to the real Cohere API. Trial keys are rate-limited to 10 req/min — the eval script auto-throttles when a key is present (override with `EVAL_THROTTLE_SECS=0`).
 
-## Eval result (mock backend, deterministic)
+## Eval results
 
-The mock backend reproduces the qualitative pattern seen with real Cohere endpoints: rerank pushes the truly-relevant doc into the top-1 slot on queries where lexical-ish embedding similarity alone returned a near-miss first.
+10 queries against the 10-doc corpus, single gold doc per query.
+
+**Real Cohere API** (`embed-english-v3.0` + `rerank-english-v3.0`):
 
 ```
-embeddings-only   hit@1=0.40  hit@3=1.00
-embeddings+rerank hit@1=1.00  hit@3=1.00
+embeddings-only   hit@1=0.70  hit@3=1.00
+embeddings+rerank hit@1=0.90  hit@3=1.00
 ```
 
-Embedding recall is wide enough that the right doc is almost always in the top-3, but it lands first only 40% of the time. Rerank promotes it to rank 1 across the board.
+Embedding recall is strong — the right doc is in the top 3 every time — but it lands first only 70% of the time. Rerank promotes it to rank 1 on 2 of the 3 near-misses, lifting hit@1 to 0.90.
+
+**Mock backend** (deterministic, offline):
+
+```
+embeddings-only   hit@1=0.30  hit@3=0.70
+embeddings+rerank hit@1=0.70  hit@3=0.70
+```
+
+Same qualitative pattern: rerank reorders the recall set so the gold doc lands first more often.
 
 Run `python scripts/run_eval.py` to reproduce.
 
